@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}自习室座位预约{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="{% block bodycls %}{% endblock %}">
+<div class="phone">
+  <header class="topbar">
+    <div class="brand">{% block header %}自习室座位预约{% endblock %}</div>
+    {% if user %}
+      <div class="who">{{ user.name }}{% if user.is_admin %} · 管理员{% endif %}<span>{{ user.student_id }}</span></div>
+    {% endif %}
+  </header>
+
+  {% with msgs = get_flashed_messages() %}
+    {% if msgs %}<div class="flash">{{ msgs[0] }}</div>{% endif %}
+  {% endwith %}
+
+  <main>{% block content %}{% endblock %}</main>
+
+  {% if user %}
+  <nav class="tabbar">
+    <a href="{{ url_for('seatmap') }}" class="{{ 'on' if request.path == '/seatmap' }}"><span class="ico">▦</span>座位地图</a>
+    <a href="{{ url_for('reserve') }}" class="{{ 'on' if request.path == '/reserve' }}"><span class="ico">＋</span>去预约</a>
+    <a href="{{ url_for('myorders') }}" class="{{ 'on' if request.path == '/myorders' }}"><span class="ico">≡</span>我的预约</a>
+    {% if user.is_admin %}
+    <a href="{{ url_for('admin') }}" class="{{ 'on' if request.path == '/admin' }}"><span class="ico">⚙</span>管理端</a>
+    {% endif %}
+    <a href="{{ url_for('logout') }}"><span class="ico">⏻</span>退出</a>
+  </nav>
+  {% endif %}
+</div>
+</body>
+</html>

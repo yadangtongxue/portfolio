@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { margin: 0; }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1520px; height: 1000px;
+    background: #f7f4ed; color: #1c1b19;
+    font-family: "Microsoft YaHei", sans-serif;
+    padding: 44px 48px 40px;
+    position: relative; overflow: hidden;
+  }
+  .title { font-family: "Songti SC","SimSun",serif; font-size: 27px; letter-spacing: .08em; }
+  .sub { font-size: 12px; color: #8a8377; letter-spacing: .18em; margin-top: 6px; }
+  .rule { height: 1px; background: rgba(28,27,25,.16); margin: 22px 0 26px; }
+
+  .stack { display: grid; gap: 13px; }
+  .band { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: stretch; }
+  .band__label {
+    display: flex; flex-direction: column; justify-content: center;
+    font-family: "Songti SC","SimSun",serif; font-size: 16px; letter-spacing: .1em;
+    border-left: 2px solid var(--c); padding-left: 12px;
+  }
+  .band__label em { font-style: normal; font-family: Consolas, monospace; font-size: 10px; color: #8a8377; letter-spacing: 0; margin-top: 3px; }
+  .band__body {
+    display: flex; gap: 10px; padding: 12px; border: 1px solid rgba(28,27,25,.14);
+    background: rgba(255,255,255,.5);
+  }
+  .box {
+    flex: 1; border: 1px solid rgba(28,27,25,.16); background: #fbf9f4;
+    padding: 9px 12px; display: flex; flex-direction: column; gap: 3px;
+  }
+  .box b { font-size: 12.5px; font-weight: 600; letter-spacing: .02em; }
+  .box span { font-size: 10.5px; color: #8a8377; line-height: 1.5; }
+  .box--key { background: var(--soft); border-color: var(--c); }
+  .box--key b { color: var(--c); }
+
+  .arrow { display: grid; grid-template-columns: 150px 1fr; gap: 16px; height: 20px; }
+  .arrow__line { display: flex; align-items: center; gap: 10px; padding-left: 8px; }
+  .arrow__line i { display: block; height: 20px; width: 1px; background: rgba(28,27,25,.35); }
+  .arrow__line em { font-style: normal; font-size: 10px; color: #8a8377; letter-spacing: .1em; }
+
+  .foot { position: absolute; left: 48px; right: 48px; bottom: 26px; display: flex; justify-content: space-between; font-size: 10.5px; color: #8a8377; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+  <div class="title">时序平台总体架构</div>
+  <div class="sub">FOUR-LAYER ARCHITECTURE · 单向依赖 · 同源部署</div>
+  <div class="rule"></div>
+
+  <div class="stack">
+    <div class="band" style="--c:#5E6B73">
+      <div class="band__label">用户层<em>client</em></div>
+      <div class="band__body">
+        <div class="box"><b>桌面浏览器</b><span>Chrome / Edge，1440 及以上宽屏为设计基准</span></div>
+        <div class="box"><b>移动浏览器</b><span>760 以下断点重排，图鉴退化为两列</span></div>
+      </div>
+    </div>
+
+    <div class="arrow"><div></div><div class="arrow__line"><i></i><em>HTTPS · 同源请求 /api/**，返回 JSON</em></div></div>
+
+    <div class="band" style="--c:#4E6E6B; --soft:rgba(78,110,107,.07)">
+      <div class="band__label">表现层<em>frontend/</em></div>
+      <div class="band__body">
+        <div class="box box--key"><b>路由与视图</b><span>app.js 哈希路由 → 7 个视图模块</span></div>
+        <div class="box"><b>可视化组件</b><span>节气轮盘 SVG / 知识星图 Canvas / 气候序列</span></div>
+        <div class="box"><b>声音组件</b><span>audio.js，Web Audio 实时合成五声音阶</span></div>
+        <div class="box"><b>样式系统</b><span>main.css：纸墨色板 + 节气色变量</span></div>
+      </div>
+    </div>
+
+    <div class="arrow"><div></div><div class="arrow__line"><i></i><em>函数调用 · 参数校验 → 业务编排</em></div></div>
+
+    <div class="band" style="--c:#7A6A8C; --soft:rgba(122,106,140,.07)">
+      <div class="band__label">接口层<em>api/</em></div>
+      <div class="band__body">
+        <div class="box box--key"><b>节气内容</b><span>/terms · /terms/today · /terms/{id}</span></div>
+        <div class="box"><b>可视化</b><span>/graph · /stats/overview</span></div>
+        <div class="box"><b>知识服务</b><span>/search · /qa · /recommend</span></div>
+        <div class="box"><b>游戏化</b><span>/quiz/start · /quiz/submit</span></div>
+        <div class="box"><b>个人中心</b><span>/users/* 共 5 个</span></div>
+      </div>
+    </div>
+
+    <div class="arrow"><div></div><div class="arrow__line"><i></i><em>领域规则 · 不感知 HTTP，不拼装 SQL</em></div></div>
+
+    <div class="band" style="--c:#B03A2E; --soft:rgba(176,58,46,.06)">
+      <div class="band__label">服务层<em>services/</em></div>
+      <div class="band__body">
+        <div class="box box--key"><b>term_service</b><span>时序推算 / 详情组装 / 星图语义</span></div>
+        <div class="box"><b>knowledge_service</b><span>检索 · 规则问答 · 推荐打分</span></div>
+        <div class="box"><b>quiz_service</b><span>组卷 · 判分 · 积分 · 印章发放</span></div>
+        <div class="box"><b>user_service</b><span>档案 · 打卡 · 笔记 · 等级映射</span></div>
+      </div>
+    </div>
+
+    <div class="arrow"><div></div><div class="arrow__line"><i></i><em>仓储接口 · 参数化查询，行对象转领域字典</em></div></div>
+
+    <div class="band" style="--c:#8A6A3C; --soft:rgba(138,106,60,.06)">
+      <div class="band__label">仓储层<em>repositories/</em></div>
+      <div class="band__body">
+        <div class="box box--key"><b>TermRepository</b><span>节气 · 物候 · 气候 · 检索</span></div>
+        <div class="box"><b>QuizRepository</b><span>题库抽样 · 批量取题</span></div>
+        <div class="box"><b>UserRepository</b><span>用户 · 印章 · 笔记 · 答题流水</span></div>
+      </div>
+    </div>
+
+    <div class="arrow"><div></div><div class="arrow__line"><i></i><em>sqlite3 标准库 · 首次启动自动建表并播种</em></div></div>
+
+    <div class="band" style="--c:#3F5D7A; --soft:rgba(63,93,122,.07)">
+      <div class="band__label">数据层<em>data/</em></div>
+      <div class="band__body">
+        <div class="box box--key"><b>SQLite · shixu.db</b><span>terms / phenology / climate / quiz / users / medals / notes / quiz_logs</span></div>
+        <div class="box"><b>种子数据</b><span>terms.json：24 节气 · 72 候 · 24 诗</span></div>
+        <div class="box"><b>接口描述</b><span>OpenAPI 自动生成，前端渲染为文档页</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>图 1　时序平台总体架构（设计书插图）</span>
+    <span>依赖方向自上而下，下层不反向引用上层</span>
+  </div>
+</body>
+</html>

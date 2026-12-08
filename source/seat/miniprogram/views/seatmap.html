@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}座位地图 · 自习室座位预约{% endblock %}
+{% block header %}{{ floor }}F · {{ area }}{% endblock %}
+{% block content %}
+
+<div class="card">
+  <h3>楼层 / 区域</h3>
+  <div class="seg" style="margin-bottom:8px">
+    {% for f in floors %}
+      <a class="{{ 'on' if f == floor }}"
+         href="{{ url_for('seatmap', floor=f, area='', date=date, start=start) }}">{{ f }}F</a>
+    {% endfor %}
+  </div>
+  <div class="seg">
+    {% for a in areas %}
+      <a class="{{ 'on' if a == area }}"
+         href="{{ url_for('seatmap', floor=floor, area=a, date=date, start=start) }}">{{ a }}</a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <h3>预约日期与时段</h3>
+  <form method="get" action="{{ url_for('seatmap') }}" class="seg" style="gap:8px;align-items:flex-end">
+    <input type="hidden" name="floor" value="{{ floor }}">
+    <input type="hidden" name="area" value="{{ area }}">
+    <label class="field" style="flex:1;margin:0">
+      <span>日期</span>
+      <input type="date" name="date" value="{{ date }}" min="{{ date }}" onchange="this.form.submit()">
+    </label>
+    <label class="field" style="flex:1;margin:0">
+      <span>起始时段</span>
+      <select name="start" onchange="this.form.submit()">
+        {% for i, t in slot_options %}
+          <option value="{{ i }}" {{ 'selected' if i == start }}>{{ t }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </form>
+  <p class="hint">当前查看 {{ date }} {{ slot_options[start][1] }} 起 1 小时内的座位状态。
+    红色「使用中」表示已签到，黄色「已预约」表示已被占用但尚未签到，绿色为空闲。</p>
+</div>
+
+<div class="card">
+  <h3>座位图</h3>
+  <div class="grid">
+    {% for row in grid %}
+      {% set rnum = loop.index %}
+      <div class="rowlab">{{ rnum }}</div>
+      {% for s in row %}
+        {% set st = states[s.id] %}
+        {% if st == 'maintenance' %}
+          <div class="seat maintenance" title="{{ s.code }} 维修中">
+            <span class="no">{{ '%02d'|format(s.col_no) }}</span><span class="dot"></span>
+          </div>
+        {% else %}
+          <a class="seat {{ st }}" href="{{ url_for('reserve', seat_id=s.id, date=date, start=start) }}"
+             title="{{ s.code }} · {{ state_text[st] }}">
+            <span class="no">{{ '%02d'|format(s.col_no) }}</span><span class="dot"></span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+  <div class="legend">
+    <span><i class="l1"></i>空闲 {{ stat['free'] }}</span>
+    <span><i class="l2"></i>已预约 {{ stat['reserved'] }}</span>
+    <span><i class="l3"></i>使用中 {{ stat['in_use'] }}</span>
+    <span><i class="l4"></i>维修 {{ stat['maintenance'] }}</span>
+  </div>
+</div>
+
+{% endblock %}

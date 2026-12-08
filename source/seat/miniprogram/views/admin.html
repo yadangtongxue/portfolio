@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}管理端 · 自习室座位预约{% endblock %}
+{% block header %}管理端 · {{ date }}{% endblock %}
+{% block bodycls %}wide{% endblock %}
+{% block content %}
+
+<div class="stat-row" style="margin-bottom:12px">
+  <div class="stat"><b>{{ rows|length }}</b><span>当日预约总数</span></div>
+  <div class="stat"><b>{{ stat.get('confirmed', 0) }}</b><span>待签到</span></div>
+  <div class="stat"><b>{{ stat.get('checked_in', 0) }}</b><span>使用中</span></div>
+  <div class="stat"><b>{{ stat.get('completed', 0) }}</b><span>已完成</span></div>
+  <div class="stat"><b>{{ stat.get('cancelled', 0) }}</b><span>已取消</span></div>
+  <div class="stat"><b>{{ stat.get('expired', 0) }}</b><span>已失效</span></div>
+</div>
+
+<div class="card">
+  <h3>当日预约清单</h3>
+  <form method="get" action="{{ url_for('admin') }}" class="seg" style="align-items:flex-end;margin-bottom:10px">
+    <label class="field" style="margin:0;width:200px">
+      <span>查询日期</span>
+      <input type="date" name="date" value="{{ date }}" onchange="this.form.submit()">
+    </label>
+    <a class="btn ghost" href="{{ url_for('export_csv', date=date) }}">导出当日清单 CSV</a>
+  </form>
+
+  {% if rows %}
+  <table>
+    <thead>
+      <tr>
+        <th>预约号</th><th>座位</th><th>学号</th><th>姓名</th>
+        <th>楼层/区域</th><th>时段</th><th>状态</th><th>凭证号</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td class="mono">#{{ r.id }}</td>
+        <td>{{ r.seat_code }}</td>
+        <td class="mono">{{ r.student_id }}</td>
+        <td>{{ r.user_name }}</td>
+        <td>{{ r.floor }}F · {{ r.area }}</td>
+        <td class="mono">{{ r.start_text }}–{{ r.end_text }}</td>
+        <td><span class="badge b-{{ r.status }}">{{ status_text(r.status) }}</span></td>
+        <td class="mono">{{ r.code }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="hint" style="margin-top:0">{{ date }} 暂无预约记录。</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3>座位维修管理</h3>
+  <form method="post" action="{{ url_for('toggle_seat') }}" class="seg" style="align-items:flex-end">
+    <input type="hidden" name="date" value="{{ date }}">
+    <label class="field" style="margin:0;width:170px">
+      <span>选择座位</span>
+      <select name="seat_id">
+        {% for s in seats %}
+          <option value="{{ s.id }}">{{ s.code }}{{ '（维修中）' if s.status == 'maintenance' }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field" style="margin:0;width:220px">
+      <span>原因</span>
+      <input type="text" name="reason" value="设备故障" maxlength="30">
+    </label>
+    <button class="btn" type="submit">标记维修 / 恢复</button>
+  </form>
+
+  <p class="hint">当前维修中座位：{% for s in maint %}<span class="badge b-expired">{{ s.code }}</span> {% else %}无{% endfor %}</p>
+
+  {% if logs %}
+  <table style="margin-top:8px">
+    <thead><tr><th>时间</th><th>座位</th><th>变更</th><th>操作人</th><th>原因</th></tr></thead>
+    <tbody>
+      {% for l in logs %}
+      <tr>
+        <td class="mono">{{ l.created_at }}</td>
+        <td>{{ l.code }}</td>
+        <td>{{ l.from_status }} → {{ l.to_status }}</td>
+        <td class="mono">{{ l.operator }}</td>
+        <td>{{ l.reason or '' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+
+{% endblock %}

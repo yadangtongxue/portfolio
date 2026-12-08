@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}我的预约 · 自习室座位预约{% endblock %}
+{% block header %}我的预约{% endblock %}
+{% block content %}
+
+{% for it in items %}
+<div class="item">
+  <div class="row1">
+    <span class="seatcode">{{ it.seat_code }}</span>
+    <span class="badge b-{{ it.status }}">{{ status_text(it.status) }}</span>
+  </div>
+  <div class="meta">
+    {{ it.date }}　{{ it.start_text }}–{{ it.end_text }}　{{ it.floor }}F · {{ it.area }}<br>
+    凭证号 <span class="code">{{ it.code }}</span>
+    {% if it.checkin_at %}　签到 {{ it.checkin_at }}{% endif %}
+  </div>
+  <div class="acts">
+    {% if it.can_checkin %}
+      <form method="post" action="{{ url_for('do_checkin', rid=it.id) }}" style="margin:0">
+        <button class="btn" type="submit">签到</button>
+      </form>
+    {% endif %}
+    {% if it.can_cancel %}
+      <form method="post" action="{{ url_for('do_cancel', rid=it.id) }}" style="margin:0">
+        <button class="btn gray" type="submit">取消预约</button>
+      </form>
+    {% endif %}
+    {% if it.status == 'confirmed' and not it.can_checkin %}
+      <span class="hint" style="margin:0;line-height:2">开始后 15 分钟内可签到</span>
+    {% endif %}
+  </div>
+</div>
+{% else %}
+<div class="card">
+  <h3>暂无预约</h3>
+  <p class="hint" style="margin-top:0">你还没有任何预约记录，去座位地图挑一个座位吧。</p>
+  <a class="btn block" href="{{ url_for('seatmap') }}" style="margin-top:10px">去选座</a>
+</div>
+{% endfor %}
+
+{% endblock %}

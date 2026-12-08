@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>时序 · 二十四节气跨模态知识出版平台</title>
+<meta name="description" content="以二十四节气为内容母题的跨模态出版案例：知识可视化、出版游戏化、出版知识服务。">
+<link rel="stylesheet" href="./css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%231C1B19'/><text x='16' y='23' font-size='18' fill='%23F7F4ED' text-anchor='middle' font-family='KaiTi,serif'>时</text></svg>">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#/">
+      <span class="brand__seal">时</span>
+      <span class="brand__text">
+        <strong>时序</strong>
+        <em>二十四节气 · 跨模态知识出版</em>
+      </span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#/" data-route="home">首页</a>
+      <a href="#/atlas" data-route="atlas">节气图鉴</a>
+      <a href="#/graph" data-route="graph">知识星图</a>
+      <a href="#/journey" data-route="journey">闯关藏印</a>
+      <a href="#/ask" data-route="ask">问学服务</a>
+      <a href="#/api" data-route="api">接口文档</a>
+    </nav>
+    <div class="topbar__meta" id="topbar-meta">
+      <span class="pill pill--ghost">连接中…</span>
+    </div>
+  </div>
+</header>
+
+<main id="view" class="view">
+  <div class="skeleton">
+    <div class="skeleton__seal">时</div>
+    <p>正在载入时序……</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">时 序</div>
+    <p>跨模态出版案例 · 二十四节气时序平台<br>
+       内容母题：二十四节气 ｜ 技术栈：FastAPI + SQLite + 原生 ES Modules + SVG/Canvas/Web Audio</p>
+    <p class="footer__meta">数据说明：气候数值为华东地区多年平均的示意数据，仅用于教学演示。</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" hidden></div>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

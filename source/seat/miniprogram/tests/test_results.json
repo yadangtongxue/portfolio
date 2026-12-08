@@ -1,0 +1,239 @@
+{
+  "total": 23,
+  "passed": 23,
+  "failed": 0,
+  "pass_rate": 100.0,
+  "base_time": "2026-11-04 12:50",
+  "results": [
+    {
+      "id": "TC-01",
+      "rule": "R5",
+      "title": "维修座位不可预约",
+      "given": "座位A-1-0101置为maintenance，用户20230002预约13:00–14:00",
+      "expect": "拒绝，返回R5",
+      "actual": "[R5] 该座位正在维修，暂不可预约",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-02",
+      "rule": "R1",
+      "title": "同一座位同一时段重复预约",
+      "given": "20230002已约A-1-0101 13:00–14:00；20230003再约同一时段",
+      "expect": "拒绝，返回R1",
+      "actual": "[R1] 该座位在 13:00–14:00 已被预约",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-03",
+      "rule": "R1",
+      "title": "时段部分重叠也判定冲突",
+      "given": "已约13:00–15:00；再约14:00–16:00",
+      "expect": "拒绝，返回R1",
+      "actual": "[R1] 该座位在 13:00–15:00 已被预约",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-04",
+      "rule": "R1",
+      "title": "首尾相接不算冲突（边界用例）",
+      "given": "已约13:00–14:00；再约14:00–15:00",
+      "expect": "允许创建",
+      "actual": "创建成功，凭证 R2F3F6B4AEA",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-05",
+      "rule": "R2",
+      "title": "同一用户同时只能有1个进行中预约",
+      "given": "20230001已有进行中预约，再约另一座位",
+      "expect": "拒绝，返回R2",
+      "actual": "[R2] 你已有进行中的预约（A-1-0101 2026-11-04 13:00–14:00），请先完成或取消",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-06",
+      "rule": "R2",
+      "title": "取消后可再次预约",
+      "given": "取消上一笔后再约新座位",
+      "expect": "允许创建",
+      "actual": "创建成功，凭证 R573D5B62DA",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-07",
+      "rule": "R4",
+      "title": "每人每日上限2次",
+      "given": "当日已有2笔完成记录，再发起第3笔",
+      "expect": "拒绝，返回R4",
+      "actual": "[R4] 每人每日最多预约 2 次，当日已用 2 次",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-08",
+      "rule": "R4",
+      "title": "当日第2笔仍可预约（边界用例）",
+      "given": "当日已有1笔完成记录，再约第2笔",
+      "expect": "允许创建",
+      "actual": "创建成功，凭证 R6B31B59F58",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-09",
+      "rule": "R6",
+      "title": "超过7天不可预约",
+      "given": "预约 2026-11-12（T+8）",
+      "expect": "拒绝，返回R6",
+      "actual": "[R6] 只能预约未来 7 天内的座位",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-10",
+      "rule": "R6",
+      "title": "过去日期不可预约",
+      "given": "预约 2026-11-03（T-1）",
+      "expect": "拒绝，返回R6",
+      "actual": "[R6] 不能预约过去的日期",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-11",
+      "rule": "R6",
+      "title": "当天已过去时段不可预约",
+      "given": "当前12:50，尝试预约12:00–13:00",
+      "expect": "拒绝",
+      "actual": "[R6-slots] 不能预约已经过去的时段",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-12",
+      "rule": "R6",
+      "title": "单次预约不得超过2小时",
+      "given": "预约13:00–16:00（3小时）",
+      "expect": "拒绝",
+      "actual": "[R6-slots] 单次预约最长 120 分钟",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-13",
+      "rule": "R6",
+      "title": "结束时段早于起始时段",
+      "given": "start_slot=14, end_slot=12",
+      "expect": "拒绝（参数非法）",
+      "actual": "[R6-slots] 时段参数非法",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-14",
+      "rule": "R6",
+      "title": "第7天可预约（边界用例）",
+      "given": "预约 2026-11-10（T+6，窗口最后一天）",
+      "expect": "允许创建",
+      "actual": "创建成功，凭证 R40D4018682",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-15",
+      "rule": "状态机",
+      "title": "下单后 created 立即确认 confirmed",
+      "given": "正常下单",
+      "expect": "status=confirmed",
+      "actual": "status=confirmed，凭证 RADDFA5AAC6",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-16",
+      "rule": "状态机+R3",
+      "title": "开始后15分钟内可签到",
+      "given": "13:05 对13:00开始的预约签到",
+      "expect": "status=checked_in",
+      "actual": "status=checked_in，签到时间=2026-11-04 13:05:00",
+      "pass": "2026-11-04 13:05:00",
+      "note": ""
+    },
+    {
+      "id": "TC-17",
+      "rule": "R3",
+      "title": "未到开始时间不可签到",
+      "given": "12:50 对13:00的预约签到",
+      "expect": "拒绝，返回R3",
+      "actual": "[R3] 还未到预约开始时间，暂不能签到",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-18",
+      "rule": "R3",
+      "title": "超过15分钟签到时限不可签到",
+      "given": "13:20 对13:00开始的预约签到",
+      "expect": "拒绝，返回R3",
+      "actual": "[R3] 已超过 15 分钟签到时限，预约已失效",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-19",
+      "rule": "R3",
+      "title": "超时未签到自动置为expired",
+      "given": "13:16 触发扫描（签到截止13:15）",
+      "expect": "status=expired",
+      "actual": "status=expired，本次过期 1 条",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-20",
+      "rule": "状态机",
+      "title": "签到后到点自动completed",
+      "given": "14:05 触发扫描（预约14:00结束）",
+      "expect": "status=completed",
+      "actual": "status=completed，本次完成 1 条",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-21",
+      "rule": "状态机",
+      "title": "confirmed可取消",
+      "given": "对13:00的预约执行取消",
+      "expect": "status=cancelled",
+      "actual": "status=cancelled",
+      "pass": "2026-11-04 12:50:00",
+      "note": ""
+    },
+    {
+      "id": "TC-22",
+      "rule": "状态机",
+      "title": "已签到不可取消",
+      "given": "对checked_in的预约执行取消",
+      "expect": "拒绝，返回S1",
+      "actual": "[S1] 当前状态（checked_in）不可取消",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TC-23",
+      "rule": "状态机",
+      "title": "过期后不可再签到",
+      "given": "对expired的预约签到",
+      "expect": "拒绝，返回S2",
+      "actual": "[S2] 当前状态（expired）不可签到",
+      "pass": true,
+      "note": ""
+    }
+  ]
+}
