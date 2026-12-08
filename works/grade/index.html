@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>页面1 · 学生成绩录入</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>页面1 · 学生成绩录入</h1>
+      <p class="subtitle">填写下方信息，点击「提交」通过 GET 请求将数据传递到页面2</p>
+    </header>
+
+    <!-- 表单：method="GET" 提交后输入内容以查询字符串形式附加在 page2.html 的 URL 上 -->
+    <form class="card form-card" action="page2.html" method="GET" onsubmit="return validateForm()">
+      <div class="form-row">
+        <label for="stuName">学生姓名</label>
+        <input type="text" id="stuName" name="name" placeholder="请输入学生姓名" required>
+      </div>
+
+      <div class="form-row">
+        <label for="stuId">学&nbsp;&nbsp;&nbsp;&nbsp;号</label>
+        <input type="text" id="stuId" name="id" placeholder="请输入学号" required>
+      </div>
+
+      <div class="form-row">
+        <label for="score1">科目1成绩</label>
+        <input type="number" id="score1" name="score1" min="0" max="100" step="0.1" placeholder="0 ~ 100" required>
+      </div>
+
+      <div class="form-row">
+        <label for="score2">科目2成绩</label>
+        <input type="number" id="score2" name="score2" min="0" max="100" step="0.1" placeholder="0 ~ 100" required>
+      </div>
+
+      <div class="form-row">
+        <label for="score3">科目3成绩</label>
+        <input type="number" id="score3" name="score3" min="0" max="100" step="0.1" placeholder="0 ~ 100" required>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">提 交</button>
+        <button type="reset" class="btn btn-ghost">重 置</button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // 提交前校验：姓名/学号非空，三门成绩均为 0~100 的数字
+    function validateForm() {
+      var name = document.getElementById('stuName').value.trim();
+      var id = document.getElementById('stuId').value.trim();
+      if (!name || !id) {
+        alert('姓名和学号不能为空！');
+        return false;
+      }
+      for (var i = 1; i <= 3; i++) {
+        var v = parseFloat(document.getElementById('score' + i).value);
+        if (isNaN(v) || v < 0 || v > 100) {
+          alert('科目' + i + '成绩必须是 0~100 之间的数字！');
+          return false;
+        }
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>

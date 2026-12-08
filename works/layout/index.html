@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS + DIV 页面布局</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 标题 -->
+  <h1>•&nbsp;&nbsp;采用CSS+DIV实现</h1>
+
+  <!-- 页面总容器：左右留出浅蓝色边栏，中间放置页眉、主体和页脚 -->
+  <div class="page-shell">
+    <header class="header" aria-label="页眉"></header>
+
+    <div class="center-area">
+      <nav class="navigation" aria-label="导航栏"></nav>
+
+      <main class="main-content">
+        <!-- 左侧主要内容区 -->
+        <section class="left-content" aria-label="主要内容区">
+          <div class="two-column-row">
+            <div class="content-box"></div>
+            <div class="content-box"></div>
+          </div>
+
+          <div class="two-column-row">
+            <div class="content-box"></div>
+            <div class="content-box"></div>
+          </div>
+
+          <div class="content-box wide-box"></div>
+
+          <div class="bottom-row">
+            <div class="content-box"></div>
+            <div class="content-box"></div>
+          </div>
+        </section>
+
+        <!-- 右侧栏 -->
+        <aside class="right-content" aria-label="右侧栏">
+          <div class="content-box tall-box"></div>
+          <div class="content-box short-box"></div>
+        </aside>
+      </main>
+    </div>
+
+    <footer class="footer" aria-label="页脚"></footer>
+  </div>
+</body>
+</html>

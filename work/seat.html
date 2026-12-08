@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图书馆座位预约系统 — 王舒畅</title>
+<meta name="description" content="Flask + SQLite 座位预约系统，6 页面，23 条业务规则测试全部通过。">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="../index.html"><i>王</i><b>王舒畅</b></a>
+    <nav class="tnav">
+      <a href="../index.html#works">作品</a>
+      <a href="../index.html#about">关于</a>
+      <a href="../index.html#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+
+<main id="top">
+  <div class="wrap dtop"><a class="back" href="../index.html">← 返回作品集</a></div>
+
+  <div class="wrap dhead">
+    <div class="k">03 / Software Engineering</div>
+    <h1>图书馆座位预约系统</h1>
+    <p class="sub">面向手机端的座位预约：选楼层区域、挑时段、点座位、签到、取消；管理端做核验与维修登记。业务规则写成编号，23 条用例逐条验证。</p>
+  </div>
+
+  <div class="wrap dmeta">
+    <div><div class="k">方向</div><div class="v">Web 后端 · 业务规则建模</div></div>
+    <div><div class="k">时间</div><div class="v">2026 秋</div></div>
+    <div><div class="k">栈</div><div class="v">Flask · SQLite · Jinja</div></div>
+    <div><div class="k">页面</div><div class="v">6 个（移动端布局）</div></div>
+  </div>
+
+  <div class="wrap">
+    <div class="dhero zoomable"><img src="../shots/seat-admin.jpg" alt="管理端"></div>
+  </div>
+
+  <div class="wrap dbody">
+    <div class="dmain">
+      <h3>规则先于代码</h3>
+      <p>这类系统的难点不在页面，在“什么情况能约、什么情况不能”。所以先把规则编号：同一座位同一时段不可重复预约、维修中的座位不可约、开始前 N 分钟不可取消、每人每天有上限、只能约未来 N 天。每条规则对应一组测试用例。</p>
+
+      <h3>我做了什么</h3>
+      <ul>
+        <li><b>规则与用例</b>：23 条用例，每条记录 <code>given / expect / actual</code>，跑完输出通过率（<code>tests/test_results.json</code>）。</li>
+        <li><b>数据层</b>：SQLite 建表 + 时段切片（<code>slot</code> 与时间的互转）；冲突用「时段区间重叠」判断，不做字符串比较。</li>
+        <li><b>座位地图</b>：空闲 / 已预约 / 使用中 / 维修四色，按「当前日期 + 时段」实时计算，不是存在表里的死字段。</li>
+        <li><b>管理端</b>：当日预约清单、核验签到、标记维修、导出 CSV（加 BOM，Excel 打开中文不乱码）。</li>
+      </ul>
+
+      <div class="res">
+        <div><div class="v">23 / 23</div><div class="k">业务规则测试通过率 100%</div></div>
+        <div><div class="v">6</div><div class="k">页面：登录 / 地图 / 预约 / 我的 / 管理</div></div>
+        <div><div class="v">7</div><div class="k">核心规则（R1–R5 及扩展）</div></div>
+      </div>
+
+      <figure class="dfig zoomable"><img src="../shots/seat-map.jpg" alt="座位地图"><figcaption>座位地图：四色状态，按日期与时段实时计算。</figcaption></figure>
+    </div>
+
+    <aside class="aside">
+      <h4>源码</h4>
+      <p><code>source/seat/</code><br><code>cd source/seat/miniprogram &amp;&amp; python app.py</code><br>演示账号 <code>20230002</code>（学生）/ <code>20230001</code>（管理）。</p>
+
+      <h4>测试</h4>
+      <p><code>python tests/run_tests.py</code><br>23 条用例，覆盖预约冲突、维修限制、取消时限、每日上限。</p>
+
+      <h4>为什么不做在线版</h4>
+      <p>后端是 Flask + SQLite，静态托管跑不了；截图与用例结果都是本地实跑。</p>
+    </aside>
+  </div>
+
+  <div class="wrap dnav">
+    <a href="detect.html">← 02 运动目标检测</a>
+    <a href="frontend.html">04 前端练习 →</a>
+  </div>
+</main>
+
+
+<footer id="contact">
+  <div class="wrap foot">
+    <div>
+      <div style="font-size:12px;letter-spacing:.2em;color:var(--faint);margin-bottom:8px">CONTACT</div>
+      <a class="mail" href="mailto:19906441464@163.com">19906441464@163.com</a>
+    </div>
+    <div class="r">
+      上海 · 计算机技术 · 2026 级<br>
+      <a class="top" href="#top">回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

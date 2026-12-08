@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>页面2 · 成绩汇总结果</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>页面2 · 成绩汇总结果</h1>
+      <p class="subtitle">以下数据由页面1通过 HTTP GET 请求（URL 查询字符串）传递而来</p>
+    </header>
+
+    <section class="card result-card">
+      <h2>学生成绩单</h2>
+      <table class="result-table">
+        <tbody>
+          <tr><th>学生姓名</th><td id="outName">—</td></tr>
+          <tr><th>学&nbsp;&nbsp;&nbsp;&nbsp;号</th><td id="outId">—</td></tr>
+          <tr><th>科目1成绩</th><td id="outScore1">—</td></tr>
+          <tr><th>科目2成绩</th><td id="outScore2">—</td></tr>
+          <tr><th>科目3成绩</th><td id="outScore3">—</td></tr>
+          <tr class="highlight"><th>总&nbsp;&nbsp;&nbsp;&nbsp;分</th><td id="outTotal">—</td></tr>
+          <tr class="highlight"><th>平均分</th><td id="outAvg">—</td></tr>
+        </tbody>
+      </table>
+
+      <p class="tip" id="queryTip"></p>
+
+      <div class="form-actions">
+        <a class="btn btn-primary" href="page1.html">返回页面1 重新录入</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 页面2：解析 URL 查询字符串，取出页面1传来的数据并计算总分、平均分
+    (function () {
+      var search = location.search;          // 例如 ?name=张三&id=20260001&score1=90&score2=85&score3=88
+      var params = new URLSearchParams(search);
+
+      var name = params.get('name');
+      var id = params.get('id');
+      var s1 = parseFloat(params.get('score1'));
+      var s2 = parseFloat(params.get('score2'));
+      var s3 = parseFloat(params.get('score3'));
+
+      // 缺少有效数据时（直接打开本页），引导回页面1
+      if (!name || isNaN(s1) || isNaN(s2) || isNaN(s3)) {
+        document.querySelector('.result-card').innerHTML =
+          '<h2>未检测到有效数据</h2>' +
+          '<p class="tip">请先从页面1填写并提交表单。</p>' +
+          '<div class="form-actions"><a class="btn btn-primary" href="page1.html">前往页面1</a></div>';
+        return;
+      }
+
+      var total = s1 + s2 + s3;
+      var avg = total / 3;
+
+      document.getElementById('outName').textContent = name;
+      document.getElementById('outId').textContent = id || '—';
+      document.getElementById('outScore1').textContent = s1;
+      document.getElementById('outScore2').textContent = s2;
+      document.getElementById('outScore3').textContent = s3;
+      document.getElementById('outTotal').textContent = total.toFixed(2);
+      document.getElementById('outAvg').textContent = avg.toFixed(2);
+
+      // 展示本次 HTTP 请求的查询字符串，体现"状态管理"要点
+      document.getElementById('queryTip').textContent =
+        '本次请求的查询字符串：' + decodeURIComponent(search || '（空）');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文件上传与预览（Image 控件演示）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 顶部标题 -->
+  <header class="page-header">
+    <h1>文件上传与预览</h1>
+    <p class="subtitle">将上传的图片显示到指定的 Image 控件中，新图片覆盖原有图片</p>
+  </header>
+
+  <main class="container">
+    <!-- 上传区 + 指定 Image 控件 -->
+    <section class="card">
+      <h2>上传区</h2>
+
+      <!-- 拖拽 / 点击上传 -->
+      <div id="dropZone" class="drop-zone" tabindex="0">
+        <p class="drop-hint">点击选择图片，或将图片拖拽到此处</p>
+        <p class="drop-sub">支持一次选择多张，每次选择都会覆盖预览图</p>
+        <input id="fileInput" type="file" accept="image/*" multiple hidden>
+      </div>
+
+      <!-- 指定的 Image 控件 -->
+      <div class="preview-block">
+        <div class="preview-label">指定的 Image 控件（预览区）</div>
+        <div class="image-control">
+          <img id="preview" alt="上传后图片将显示在这里" />
+          <span id="previewPlaceholder" class="placeholder">尚无图片</span>
+        </div>
+        <div id="fileInfo" class="file-info">未选择任何图片</div>
+      </div>
+
+      <!-- 操作按钮 -->
+      <div class="actions">
+        <button id="pickBtn" type="button" class="btn primary">选择图片</button>
+        <button id="clearBtn" type="button" class="btn" disabled>清空</button>
+      </div>
+    </section>
+
+    <!-- 上传历史（缩略图，仅作记录，不覆盖主控件） -->
+    <section class="card">
+      <h2>上传历史</h2>
+      <p class="hint">以下为本次会话上传过的图片缩略图；指定的 Image 控件始终只显示<strong>最新一张</strong>。</p>
+      <div id="history" class="history"></div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    文件上传与预览 · 原生 JavaScript
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

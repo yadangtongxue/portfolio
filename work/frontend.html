@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端页面练习 — 王舒畅</title>
+<meta name="description" content="四个纯静态前端页面：CSS 布局、图片上传预览、成绩录入、九九乘法表。">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="../index.html"><i>王</i><b>王舒畅</b></a>
+    <nav class="tnav">
+      <a href="../index.html#works">作品</a>
+      <a href="../index.html#about">关于</a>
+      <a href="../index.html#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+
+<main id="top">
+  <div class="wrap dtop"><a class="back" href="../index.html">← 返回作品集</a></div>
+
+  <div class="wrap dhead">
+    <div class="k">04 / Frontend Practice</div>
+    <h1>前端页面练习 ×4</h1>
+    <p class="sub">四个页面都是纯静态，点开就能用，不需要后端——所以它们在这儿是真正“点链接直达”的。</p>
+  </div>
+
+  <div class="wrap dmeta">
+    <div><div class="k">方向</div><div class="v">原生 JS · 响应式页面</div></div>
+    <div><div class="k">时间</div><div class="v">2026 秋</div></div>
+    <div><div class="k">技术</div><div class="v">HTML / CSS / 原生 JS</div></div>
+    <div><div class="k">部署</div><div class="v">纯静态，可直接打开</div></div>
+  </div>
+
+  <div class="wrap" style="margin-top:34px">
+    <div class="mini mini--2">
+      <a href="../works/layout/index.html">
+        <div class="im"><img src="../shots/w-layout.jpg" alt="CSS 布局"></div>
+        <div class="tx"><b>CSS + DIV 布局</b><span>页眉 / 导航 / 双栏 / 页脚</span></div>
+      </a>
+      <a href="../works/upload/index.html">
+        <div class="im"><img src="../shots/w-upload.jpg" alt="文件上传"></div>
+        <div class="tx"><b>图片上传预览</b><span>拖拽 + FileReader</span></div>
+      </a>
+      <a href="../works/grade/index.html">
+        <div class="im"><img src="../shots/w-grade.jpg" alt="成绩录入"></div>
+        <div class="tx"><b>成绩录入两页</b><span>HTTP 状态管理</span></div>
+      </a>
+      <a href="../works/multable/index.html">
+        <div class="im"><img src="../shots/w-multable.jpg" alt="九九乘法表"></div>
+        <div class="tx"><b>九九乘法表</b><span>循环生成表格</span></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="wrap dbody">
+    <div class="dmain">
+      <h3>四个页面各练什么</h3>
+      <ul>
+        <li><b>CSS + DIV 布局</b>：用浮动与定位拼出页眉、导航、双栏内容、页脚，练的是盒子模型与层叠。</li>
+        <li><b>图片上传预览</b>：拖拽（<code>dragover</code> / <code>drop</code>）+ <code>FileReader</code> 读成 DataURL 赋给 <code>&lt;img&gt;</code>，新图覆盖旧图。</li>
+        <li><b>成绩录入两页</b>：第一页表单提交到第二页，第二页把数据取回来渲染成表格——HTTP 状态管理的练习。</li>
+        <li><b>九九乘法表</b>：循环生成表格与单元格，控制行列结构与边框。</li>
+      </ul>
+      <p>这四个不是“作品级”的东西，但它们是最基础的：能自己把页面拼出来，后面做复杂界面才不至于只会调组件库。</p>
+    </div>
+
+    <aside class="aside">
+      <h4>全部可在线打开</h4>
+      <p>四个链接都在上面的卡片里，点进去就是原页面。</p>
+      <div class="btns"><a class="btn" href="../works/upload/index.html">先看上传预览 →</a></div>
+
+      <h4 style="margin-top:30px">源码</h4>
+      <p><code>works/</code> 下四个目录，各含 <code>index.html</code> 与 <code>style.css</code>（上传页另有 <code>script.js</code>）。</p>
+    </aside>
+  </div>
+
+  <div class="wrap dnav">
+    <a href="seat.html">← 03 座位预约系统</a>
+    <a href="../index.html">全部作品 →</a>
+  </div>
+</main>
+
+
+<footer id="contact">
+  <div class="wrap foot">
+    <div>
+      <div style="font-size:12px;letter-spacing:.2em;color:var(--faint);margin-bottom:8px">CONTACT</div>
+      <a class="mail" href="mailto:19906441464@163.com">19906441464@163.com</a>
+    </div>
+    <div class="r">
+      上海 · 计算机技术 · 2026 级<br>
+      <a class="top" href="#top">回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

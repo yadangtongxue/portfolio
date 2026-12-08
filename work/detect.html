@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>运动目标检测算法设计 — 王舒畅</title>
+<meta name="description" content="运动目标检测：16 帧全部检出、双人分离，与帧差法/背景差分定量对比。">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="../index.html"><i>王</i><b>王舒畅</b></a>
+    <nav class="tnav">
+      <a href="../index.html#works">作品</a>
+      <a href="../index.html#about">关于</a>
+      <a href="../index.html#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+
+<main id="top">
+  <div class="wrap dtop"><a class="back" href="../index.html">← 返回作品集</a></div>
+
+  <div class="wrap dhead">
+    <div class="k">02 / Image Processing</div>
+    <h1>运动目标检测算法设计</h1>
+    <p class="sub">固定机位车载监控（320×256 灰度，16 帧）里检测迎面走来的乘客。场景同时有过曝、运动模糊、光照漂移、静态高亮结构干扰，而且没有一帧是不含人的纯净背景。</p>
+  </div>
+
+  <div class="wrap dmeta">
+    <div><div class="k">方向</div><div class="v">图像处理与机器视觉</div></div>
+    <div><div class="k">时间</div><div class="v">2026 秋</div></div>
+    <div><div class="k">依赖</div><div class="v">NumPy · SciPy · Pillow</div></div>
+    <div><div class="k">代码</div><div class="v">2079 行（含对比实验）</div></div>
+  </div>
+
+  <div class="wrap">
+    <div class="dhero zoomable"><img src="../shots/detect-combo.jpg" alt="连续帧检测结果"></div>
+  </div>
+
+  <div class="wrap dbody">
+    <div class="dmain">
+      <h3>难点在哪</h3>
+      <p>16 帧里平均灰度从 75.4 漂移到 142.0，接近 2 倍——相机自动增益一直在调；远端乘客头部只有约 20 像素；衣物大面积接近 255、头发接近 0，目标内部几乎没有中间层次；右侧车窗和白色扶手是大面积静态高亮；而且每帧都有人，中值背景必然被人形污染。</p>
+
+      <h3>算法链</h3>
+      <div class="pipe">
+        <span>3×3 中值滤波</span><i>→</i><span>逐帧亮度归一化</span><i>→</i>
+        <span>8×8 分块直方图均衡</span><i>→</i><span>Otsu 双极性分割</span><i>→</i>
+        <span>时域方差抑制静态结构</span><i>→</i><span>形态学开闭填洞</span><i>→</i>
+        <span>连通域几何筛选</span><i>→</i><span>开重建分离粘连</span><i>→</i>
+        <span>轨迹关联补漏</span>
+      </div>
+      <p>核心思路：单帧绝对灰度不可靠（曝光漂移），时域背景也不可靠（被污染），所以让两者互相约束——Otsu 回答「当前帧什么像目标」，时域方差回答「什么一直在动」。</p>
+
+      <h3>两个值得说的参数</h3>
+      <ul>
+        <li><b>中值核取 3×3</b>：远端目标头部只有约 20 像素，5×5 会把目标直接腐蚀掉。</li>
+        <li><b>亮度归一化到 μ=130、σ=55</b>：把每帧拉到同一尺度后，同一个阈值才能跨帧比较；否则仅全局亮度差就会淹没真实运动。</li>
+      </ul>
+
+      <div class="res">
+        <div><div class="v">16 / 16</div><div class="k">帧级检出，无空帧</div></div>
+        <div><div class="v">5731→19566</div><div class="k">外接框面积 px²（由远及近）</div></div>
+        <div><div class="v">41.5% / 38.0%</div><div class="k">帧差框内真实像素 / 背景差分残差占比</div></div>
+      </div>
+
+      <p>最后一帧两个人前后粘连成一个连通域，用开重建（最近种子归属，近似分水岭）拆成 P1 / P2 两个目标。</p>
+
+      <figure class="dfig narrow zoomable"><img src="../shots/detect-flow.jpg" alt="算法流程"><figcaption>整体流程：每一步对应一个实测问题，参数集中在文件头便于复现。</figcaption></figure>
+      <figure class="dfig zoomable"><img src="../shots/detect-mid.jpg" alt="中间过程"><figcaption>中间过程：归一化、分块均衡、亮 / 暗双路阈值、时域抑制、形态学、最终框。</figcaption></figure>
+    </div>
+
+    <aside class="aside">
+      <h4>源码</h4>
+      <p><code>source/detect/</code>（6 个脚本）<br>运行前把 <code>detect.py</code> 顶部 <code>IMG_DIR</code> 指到帧图目录，再 <code>python detect.py</code>。</p>
+
+      <h4>为什么不用深度学习</h4>
+      <p>只有 16 帧、没有标注，训不了；固定机位场景下传统方法参数可解释，调一个参数知道它影响哪一步。</p>
+
+      <h4>关于指标</h4>
+      <p>报的是<b>帧级检出 16/16</b>。没有逐像素标注的真值，所以不报准确率——这两件事不一样。</p>
+    </aside>
+  </div>
+
+  <div class="wrap dnav">
+    <a href="shixu.html">← 01 节气平台</a>
+    <a href="seat.html">03 座位预约系统 →</a>
+  </div>
+</main>
+
+
+<footer id="contact">
+  <div class="wrap foot">
+    <div>
+      <div style="font-size:12px;letter-spacing:.2em;color:var(--faint);margin-bottom:8px">CONTACT</div>
+      <a class="mail" href="mailto:19906441464@163.com">19906441464@163.com</a>
+    </div>
+    <div class="r">
+      上海 · 计算机技术 · 2026 级<br>
+      <a class="top" href="#top">回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

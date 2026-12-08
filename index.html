@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>王舒畅 · 作品集</title>
+<meta name="description" content="王舒畅的作品集：二十四节气跨模态出版平台、运动目标检测、座位预约系统与前端练习。">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="index.html"><i>王</i><b>王舒畅</b></a>
+    <nav class="tnav">
+      <a href="index.html#works">作品</a>
+      <a href="index.html#about">关于</a>
+      <a href="index.html#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="eyebrow">Portfolio · 2026</div>
+    <h1>王舒畅</h1>
+    <div class="hero__sub">计算机技术 · 上海理工大学 · 2026 级硕士</div>
+
+    <div class="hero__grid">
+      <p class="hero__lead">我习惯把作品做成<em>能跑的东西</em>：一个能点开的出版平台、一条能复现的检测流水线、一个带测试的预约系统。下面四个作品都能点进去，能在线跑的我都放了演示版。</p>
+      <div class="status">
+        <div><span>状态</span><span><span class="dot"></span>在读 · 研一</span></div>
+        <div><span>方向</span><span>算法 / 后端</span></div>
+        <div><span>到岗</span><span>每周 5 天 · 3 个月+</span></div>
+        <div><span>城市</span><span>上海</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats">
+      <div><div class="n">04</div><div class="t">WORKS</div></div>
+      <div><div class="n">02</div><div class="t">FULL-STACK SYSTEMS</div></div>
+      <div><div class="n">23</div><div class="t">TEST CASES PASSED</div></div>
+      <div><div class="n">24</div><div class="t">SOLAR TERMS DATASET</div></div>
+    </div>
+  </div>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="k">Selected works</div>
+          <h2>作品</h2>
+        </div>
+        <div class="note">四个作品 · 三份完整源码<br>截图均为本地实际运行</div>
+      </div>
+
+      <div class="works">
+        <a class="card card--wide reveal" href="work/shixu.html">
+          <div class="card__media"><img src="shots/shixu-home.jpg" alt="二十四节气跨模态知识出版平台首页"></div>
+          <div class="card__body">
+            <div class="card__idx">01</div>
+            <div class="card__main">
+              <h3>时序 · 二十四节气跨模态知识出版平台</h3>
+              <p>把 24 节气做成「文、图、声、数、网」五种模态的出版案例：前端 7 个视图用原生 JS 手写，后端 FastAPI + SQLite，前后端同源部署。</p>
+              <div class="card__tags">
+                <span class="tag">数字出版</span><span class="tag">原生 JS</span>
+                <span class="tag">FastAPI</span><span class="tag">SVG</span>
+                <span class="tag" style="color:var(--accent);border-color:var(--accent)">可在线体验</span>
+              </div>
+            </div>
+            <div class="card__go">在线体验 →</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="twocol">
+        <a class="card reveal" href="work/detect.html">
+          <div class="card__media"><img src="shots/detect-combo.jpg" alt="运动目标检测结果"></div>
+          <div class="card__body">
+            <div class="card__idx">02</div>
+            <div class="card__main">
+              <h3>运动目标检测算法设计</h3>
+              <p>车载监控里检测乘客：16 帧全部检出，粘连的两人正确分离；与帧差法、背景差分做了定量对比。</p>
+              <div class="card__tags">
+                <span class="tag">图像处理</span><span class="tag">Otsu</span><span class="tag">形态学</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a class="card reveal" href="work/seat.html">
+          <div class="card__media"><img src="shots/seat-admin.jpg" alt="座位预约系统管理端"></div>
+          <div class="card__body">
+            <div class="card__idx">03</div>
+            <div class="card__main">
+              <h3>图书馆座位预约系统</h3>
+              <p>Flask + SQLite，手机端 6 个页面；把业务规则编号，写了 23 条用例逐条验证，全部通过。</p>
+              <div class="card__tags">
+                <span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">规则测试</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div style="margin-top:46px" class="reveal">
+        <div class="head" style="border-bottom:none;padding-bottom:2px">
+          <div>
+            <div class="k">Practice</div>
+            <h2 style="font-size:23px">前端页面练习 ×4</h2>
+          </div>
+          <div class="note"><a href="work/frontend.html" style="color:var(--accent)">查看全部 →</a></div>
+        </div>
+      </div>
+
+      <div class="mini">
+        <a href="works/layout/index.html">
+          <div class="im"><img src="shots/w-layout.jpg" alt="CSS 布局"></div>
+          <div class="tx"><b>CSS + DIV 布局</b><span>页眉 / 导航 / 双栏 / 页脚</span></div>
+        </a>
+        <a href="works/upload/index.html">
+          <div class="im"><img src="shots/w-upload.jpg" alt="文件上传"></div>
+          <div class="tx"><b>图片上传预览</b><span>拖拽 + FileReader</span></div>
+        </a>
+        <a href="works/grade/index.html">
+          <div class="im"><img src="shots/w-grade.jpg" alt="成绩录入"></div>
+          <div class="tx"><b>成绩录入两页</b><span>HTTP 状态管理</span></div>
+        </a>
+        <a href="works/multable/index.html">
+          <div class="im"><img src="shots/w-multable.jpg" alt="九九乘法表"></div>
+          <div class="tx"><b>九九乘法表</b><span>循环生成表格</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="k">About</div>
+          <h2>关于</h2>
+        </div>
+      </div>
+      <div class="about">
+        <div class="reveal">
+          <p>我读计算机技术，但本科不是这个专业，所以这些项目对我更像是“打地基”——每做完一个，我会把它的链路重讲一遍，讲不通的地方就是没真懂的地方。</p>
+          <p>做东西的习惯是先把数据摸清楚：检测那个项目里，16 帧的平均灰度、相邻帧差、过曝比例先统计成表，参数才有依据；座位系统先把规则编号，再写用例。不太擅长一上来就堆模型。</p>
+          <p>边界也说清楚：跑的都是单机、小数据；分布式训练、大模型微调、大规模调参这些我没做过。</p>
+        </div>
+        <div class="skills reveal">
+          <div><h4>语言</h4><p>Python（NumPy / Pandas / Matplotlib）；了解 C、SQL；能读写 Java / Go</p></div>
+          <div><h4>框架</h4><p>PyTorch（CPU）、Flask、FastAPI、scikit-learn、OpenCV、ultralytics</p></div>
+          <div><h4>前端</h4><p>HTML / CSS / 原生 JS（ES Module、fetch、SVG、Canvas）</p></div>
+          <div><h4>工程</h4><p>Git、Linux 常用命令、SQLite 建表与查询、规则测试与用例设计</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<footer id="contact">
+  <div class="wrap foot">
+    <div>
+      <div style="font-size:12px;letter-spacing:.2em;color:var(--faint);margin-bottom:8px">CONTACT</div>
+      <a class="mail" href="mailto:19906441464@163.com">19906441464@163.com</a>
+    </div>
+    <div class="r">
+      上海 · 计算机技术 · 2026 级<br>
+      <a class="top" href="#top">回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

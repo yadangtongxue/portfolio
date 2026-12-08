@@ -1,0 +1,142 @@
+/* 页面基础样式 */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --light-blue: #bbe0e3;
+  --primary-blue: #0066ff;
+  --header-red: #ff0000;
+  --navigation-green: #abaf0d;
+  --border-color: #000000;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 10px 20px 42px;
+  background: #ffffff;
+  color: #000000;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+}
+
+h1 {
+  margin: 0 auto 4px;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 400;
+  line-height: 1.05;
+  text-align: center;
+}
+
+/*
+ * 版心采用三列网格：左右两列形成浅蓝色边栏，
+ * 中间一列承载页眉、内容区和页脚。
+ */
+.page-shell {
+  width: min(1000px, 96vw);
+  aspect-ratio: 1000 / 804;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 12.6% 1fr 10.3%;
+  grid-template-rows: 10.5% 1fr 10.5%;
+  background: var(--light-blue);
+  border: 2px solid var(--border-color);
+}
+
+.header,
+.footer {
+  grid-column: 2;
+  background: var(--header-red);
+  border: 1px solid var(--primary-blue);
+}
+
+.header {
+  grid-row: 1;
+}
+
+.center-area {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 7.6% 1fr;
+}
+
+.navigation {
+  background: var(--navigation-green);
+  border: 1px solid var(--border-color);
+}
+
+.main-content {
+  min-width: 0;
+  min-height: 0;
+  padding: 3.4% 6.2% 5.9% 1.7%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18.6%;
+  column-gap: 9.7%;
+  background: var(--primary-blue);
+  border: 1px solid var(--border-color);
+  border-top: 0;
+}
+
+.left-content {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 24.4% 24.4% 10.7% 17.1%;
+  row-gap: 3.7%;
+}
+
+.two-column-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 4.8%;
+}
+
+.bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 9.6%;
+  width: 95%;
+}
+
+.right-content {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 61.8% 36.4%;
+  row-gap: 4.2%;
+}
+
+.content-box {
+  min-width: 0;
+  min-height: 0;
+  background: var(--light-blue);
+  border: 2px solid var(--border-color);
+}
+
+.wide-box {
+  width: 100%;
+}
+
+.footer {
+  grid-row: 3;
+}
+
+/* 小屏幕保持原始布局比例，并允许横向查看细节 */
+@media (max-width: 720px) {
+  body {
+    padding-inline: 8px;
+  }
+
+  .page-shell {
+    min-width: 660px;
+  }
+
+  body {
+    overflow-x: auto;
+  }
+}
